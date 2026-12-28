@@ -6,7 +6,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "iharness-reports"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "54445275-8766-4d0e-a882-073c66d41803"
 
 [[ratelimits]]
 name = "LIMIT"

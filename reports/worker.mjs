@@ -31,12 +31,13 @@ async function inbox(url,env,api){
 }
 export async function handle(req,env,api=fetch){
  const u=new URL(req.url)
- if(!env.CLIENT_ID||!env.CLIENT_SECRET||!env.DB||!env.LIMIT)return reply('Unavailable',503)
+ if(!env.DB||!env.LIMIT)return reply('Unavailable',503)
  if(u.pathname==='/reports'&&req.method==='POST')return submit(req,env)
  if(req.method!=='GET')return reply('',405)
+ if(!env.CLIENT_ID||!env.CLIENT_SECRET)return reply('Вхід для команди ще налаштовується.',503,{'Content-Type':'text/plain; charset=utf-8'})
  if(u.pathname==='/team'){
  const state=crypto.randomUUID()
- const q=new URLSearchParams({client_id:env.CLIENT_ID,redirect_uri:u.origin+'/callback',scope:'read:org',state})
+ const q=new URLSearchParams({client_id:env.CLIENT_ID,redirect_uri:u.origin+'/callback',state})
  return reply(null,302,{Location:'https://github.com/login/oauth/authorize?'+q,'Set-Cookie':cookie(state,300)})
  }
  if(u.pathname==='/callback'){
