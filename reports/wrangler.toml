@@ -1,0 +1,19 @@
+name = "iharness-reports"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "iharness-reports"
+database_id = "REPLACE_WITH_D1_ID"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "4513"
+[ratelimits.simple]
+limit = 5
+period = 60
+
+[triggers]
+crons = ["7 * * * *"]
