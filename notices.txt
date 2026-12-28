@@ -1,4 +1,4 @@
-Harness · https://github.com/smokedevv/Harness
+Harness · https://github.com/iHarness/Harness-Website
 Desktop based on iloader · https://github.com/nab138/iloader
 MIT License
 

@@ -1,0 +1,51 @@
+name: "Помилка · Bug report"
+description: "Harness for iPhone, Windows, Linux or the website"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Цей звіт буде публічним.** Не додавай email, Apple ID, пароль, код підтвердження, файли сполучення, ключі, конфігурацію VPN чи ідентифікатори пристроїв. Приховай приватні дані на скриншотах. Не додавай необроблені журнали.
+        **This report is public.** Never include your email, Apple ID, password, verification code, pairing files, keys, VPN profiles or device IDs. Redact screenshots and avoid raw logs.
+  - type: dropdown
+    id: product
+    attributes:
+      label: "Де виникла помилка? · Product"
+      options:
+        - iPhone
+        - Windows
+        - Linux
+        - Website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Версія Harness або браузера · Harness or browser version"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: "Система та її версія · Operating system and version"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Що сталося? · What happened?"
+      description: "Опиши очікуваний результат, що отримав і код помилки, якщо є. · Include expected and actual results and any error code."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Як повторити? · Steps to reproduce"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Приватність · Privacy"
+      options:
+        - label: "Я прибрав приватні дані зі звіту й вкладень. · I removed private data from the report and attachments."
+          required: true

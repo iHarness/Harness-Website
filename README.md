@@ -1,6 +1,6 @@
 # Harness
 
-[Сайт](https://smokedevv.github.io/Harness/) · [Завантаження](https://github.com/smokedevv/Harness/releases/latest) · [Автор @smokedevv](https://github.com/smokedevv)
+[Сайт](https://iharness.github.io/Harness-Website/) · [Завантаження](https://github.com/iHarness/Harness-Website/releases/latest) · [Автор @smokedevv](https://github.com/smokedevv)
 
 Harness — незалежний інсталятор для iPhone. Обери Windows x64 (.exe) або Linux amd64 (.deb). Обидва пакети вже містять застосунок iPhone. Перший запуск потребує ПК й кабелю. Поновлення на телефоні є експериментальним.
 

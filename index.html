@@ -5,48 +5,61 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Harness для iPhone. Встановлюй IPA, стеж за підписами та поновлюй їх із телефона. Початкове налаштування на Windows або Linux.">
 <title>Harness — інсталятор для iPhone</title>
-<link rel="icon" href="art/Harness.png"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="art/Harness.png"><link rel="stylesheet" href="style.css?v=2">
+<script>
+try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"} catch {}
+</script>
 </head>
 <body>
-<header><nav><a class="brand" href="#top"><img src="art/Harness.png" alt="">Harness</a><a href="#start">Як почати</a><a href="#faq">Питання</a><a class="git" href="https://github.com/smokedevv/Harness">GitHub ↗</a></nav></header>
-<main id="top">
+<header><nav><a class="brand" href="#top"><img src="art/Harness.png" alt="">Harness</a><a href="#start" data-t="start">Як почати</a><a href="#faq" data-t="faq">Питання</a><a class="git" href="https://github.com/iHarness">GitHub ↗</a>
+<div class="controls"><select aria-label="Мова / Language / Язык" id="lang"><option value="uk">УКР</option><option value="en">ENG</option><option value="ru">РУС</option></select>
+<button id="mode" aria-label="Змінити тему"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5L20 20M4 20l1.5-1.5M18.5 5.5L20 4"/></g><path id="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9 9 0 1 0 11 11z"/></svg></button></div></nav></header>
+<div class="wrap"><main id="top">
 <section class="hero"><div class="intro">
-<span class="badge">Harness 4.1.1 · Тестова версія</span>
-<h1>Твої програми.<br><em>Твій iPhone.</em></h1>
-<p>Встановлюй IPA, перевіряй строки підписів і поновлюй їх із телефона. Для першого запуску підготуй комп’ютер і USB-кабель.</p>
+<div class="badge"><img src="art/Harness.png" alt="">Harness<span data-t="beta">Бета</span></div>
+<h1><span data-t="line1">Твої програми.</span><br><em data-t="line2">Твій iPhone.</em></h1>
+<p data-t="lead">Встановлюй IPA та поновлюй підписи на iPhone. Для першого запуску підготуй комп’ютер і USB-кабель.</p>
 <div class="buttons">
-<a class="button primary" data-file="Harness-Windows-x64.exe" href="https://github.com/smokedevv/Harness/releases/latest/download/Harness-Windows-x64.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 3.5 10 2.2V11H1zm10.5-1.6L23 0v11H11.5zM1 12.5h9v8.9l-9-1.5zm10.5 0H23V24l-11.5-2.2z"/></svg>Windows <small>.exe</small></a>
-<a class="button" data-file="Harness-Linux-amd64.deb" href="https://github.com/smokedevv/Harness/releases/latest/download/Harness-Linux-amd64.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Linux <small>.deb</small></a>
+<a class="button primary" data-file="Harness-Windows-x64.exe" href="https://github.com/iHarness/Harness-Website/releases/latest/download/Harness-Windows-x64.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 3.5 10 2.2V11H1zm10.5-1.6L23 0v11H11.5zM1 12.5h9v8.9l-9-1.5zm10.5 0H23V24l-11.5-2.2z"/></svg>Windows <small>.exe</small></a>
+<a class="button" data-file="Harness-Linux-amd64.deb" href="https://github.com/iHarness/Harness-Website/releases/latest/download/Harness-Linux-amd64.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Linux <small>.deb</small></a>
 </div>
-<div class="meta"><a data-file="Harness.ipa" href="https://github.com/smokedevv/Harness/releases/latest/download/Harness.ipa">IPA для iPhone ↓</a><a href="https://github.com/smokedevv/Harness/releases/latest">Усі файли ↗</a></div>
+<div class="meta"><a data-file="Harness.ipa" href="https://github.com/iHarness/Harness-Website/releases/latest/download/Harness.ipa" data-t="ipa">IPA для iPhone ↓</a><a href="https://github.com/iHarness/Harness-Website/releases/latest" data-t="all">Усі файли ↗</a></div>
 </div>
 <div class="demo">
-<div class="halo"></div>
-<div class="phone" aria-label="Ілюстрація інтерфейсу">
-<div class="bar">9:41 <i></i> <span>5G ▰</span></div>
-<div class="title">Harness <span>◎　?</span></div>
-<div class="deadline">◷　Найближче поновлення<strong>5 днів</strong>Harness · 14 січня</div>
-<div class="add">＋　Додати IPA</div>
-<div class="apps">Мої програми <span>Оновити всі</span></div>
-<div class="row"><img id="sample" src="art/Harness.png" alt="">Harness <small>Оновити</small></div>
-<div class="row"><b>✦</b>Нотатки <small>Оновити</small></div>
-<div class="dock"><span>▦</span><span>⊞</span><span>⚙</span></div>
+<svg aria-hidden="true" id="waves" viewBox="0 0 1300 620" preserveAspectRatio="none"><defs><linearGradient id="wave"><stop stop-color="#4d4bff" stop-opacity="0"/><stop offset=".26" stop-color="#7270ff"/><stop offset=".7" stop-color="#36bcff"/><stop offset="1" stop-color="#89ddff" stop-opacity="0"/></linearGradient></defs></svg>
+<div class="phone">
+<div class="bar">14:08 <i></i> <span>▴ 5G ▰</span></div>
+<div class="top">Harness <span><a href="#start" aria-label="VPN">◎</a><a href="#faq" aria-label="FAQ">?</a></span></div>
+<div id="library">
+<div class="deadline"><span data-t="near">Найближче поновлення</span><strong data-t="days">7 днів</strong>Sol • <span data-t="date">3 січня 2027</span> · 17:29</div>
+<a class="add" href="#start"><span data-t="add">Додати IPA</span></a>
+<div class="apps"><span data-t="mine">Мої програми</span><button class="refresh" data-t="refreshAll">Оновити всі</button></div>
+<div class="row"><b>✦</b><div>Sol <small data-t="date">3 січня 2027</small></div><button class="refresh" data-t="refresh">Оновити</button><button id="more">•••</button></div>
+<div class="row"><img id="sample" src="art/Harness.png" alt=""><div>Harness <small data-t="date2">4 січня 2027</small></div><button class="refresh" data-t="refresh">Оновити</button></div>
+<button class="compare" data-t="compare">Звірити список з iPhone</button>
 </div>
-</div></section>
-<section class="icons"><div><h2>Обери іконку</h2><p id="iconName" aria-live="polite">Основна · 1 із 8</p></div><div id="art" role="group" aria-label="Варіанти іконок"></div></section>
-<section id="start"><h2>Перший запуск</h2><div class="steps">
+<div id="catalog" hidden><h3 data-t="catalog">Каталог</h3><a class="add" href="#start"><span data-t="add">Додати IPA</span></a><p data-t="file">Вибери файл із надійного джерела та підтвердь встановлення на телефоні.</p></div>
+<div id="settings" hidden><h3 data-t="settings">Налаштування</h3><a href="#art" data-t="pick">Обери іконку</a><a href="#faq" data-t="help">Часті питання</a><a href="https://github.com/iHarness/Harness-Website/issues/new?template=bug.yml" data-t="report">Повідомити про помилку ↗</a></div>
+<div id="note" role="status" hidden></div>
+<div class="dock">
+<button aria-pressed="true" data-tab="library"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg><span data-t="library">Програми</span></button>
+<button aria-pressed="false" data-tab="catalog"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="6" width="16" height="13" rx="3"/><path d="M4 3h12v2H4zM6 0h8v2H6z"/></svg><span data-t="catalog">Каталог</span></button>
+<button aria-pressed="false" data-tab="settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><circle cx="10" cy="10" r="6" stroke-width="4"/><circle cx="10" cy="10" r="8" stroke-width="4" stroke-dasharray="3.28 3"/></svg><span data-t="settings">Налаштування</span></button>
+</div></div></div></section>
+<section class="icons"><div><h2 data-t="pick">Обери іконку</h2><p id="iconName" aria-live="polite">Основна · 1 із 8</p></div><div id="art" role="group" aria-label="Варіанти іконок"></div></section>
+<section id="start"><h2 data-t="first">Перший запуск</h2><div class="steps">
 <article><strong>01</strong><h3>Відкрий Harness на ПК</h3>Завантаж інсталятор для Windows x64 або Linux x64 з підтримкою DEB. Підключи розблокований iPhone кабелем і підтвердь довіру.</article>
 <article><strong>02</strong><h3>Налаштуй iPhone</h3>Увійди в обліковий запис Apple й натисни «Встановити Harness на iPhone». Відкрий Harness на телефоні та пройди перше сполучення за підказками.</article>
-<article><strong>03</strong><h3>Вибери IPA</h3>Увімкни налаштований VPN на iPhone. Натисни «Добавить IPA», вибери файл із надійного джерела й підтвердь встановлення.</article>
+<article><strong>03</strong><h3>Вибери IPA</h3>Увімкни налаштований VPN на iPhone. Натисни «Додати IPA», вибери файл із надійного джерела й підтвердь встановлення.</article>
 </div></section>
-<section id="faq"><h2>Часті питання</h2>
+<section id="faq"><h2 data-t="help">Часті питання</h2>
 <details open><summary>Чи потрібен комп’ютер у дорозі?</summary><p>Після налаштування можна спробувати поновити підпис із телефона. Потрібні інтернет і VPN для Harness. Якщо iPhone відхиляє з’єднання через LTE, спробуй Wi-Fi. Якщо Harness більше не запускається або сполучення втрачено, для відновлення може знадобитися ПК.</p></details>
 <details><summary>Яка версія iOS потрібна?</summary><p>Збірку розраховано на iOS 17.4 і новіші версії. Встановлення та поновлення залишаються експериментальними. Файл IPA потрібно підписати. Відкриття файлу в Safari саме по собі не встановлює програму.</p></details>
-<details><summary>Як працюють оновлення?</summary><p>На ПК Harness перевіряє версію під час запуску й запитує дозвіл на встановлення. На iPhone у «Настройки» окремо ввімкни «Обновлять автоматически» і «Новые версии Harness». iOS обирає час фонової спроби. Якщо прийшло нагадування, натисни «Обновить все».</p></details>
-<details><summary>Чому видалена програма залишилася у списку?</summary><p>У версії 4.1.1 увімкни VPN та потягни список вниз. Без зв’язку з iPhone натисни «…» поруч із програмою й вибери «Убрать из списка». Нагадування та поновлення для неї вимкнуться. Файл IPA залишиться на телефоні. Якщо приховав програму випадково, відкрий «Настройки» → «Скрытые приложения».</p></details>
+<details><summary>Як працюють оновлення?</summary><p>На ПК Harness перевіряє версію під час запуску й запитує дозвіл на встановлення. На iPhone у «Налаштування» окремо ввімкни «Оновлювати автоматично» і «Нові версії Harness». iOS обирає час фонової спроби. Якщо прийшло нагадування, натисни «Оновити всі».</p></details>
+<details><summary>Чому видалена програма залишилася у списку?</summary><p>Увімкни VPN та потягни список вниз. Без зв’язку з iPhone натисни «…» поруч із програмою й вибери «Прибрати зі списку». Нагадування та поновлення для неї вимкнуться. Файл IPA залишиться на телефоні. Якщо приховав програму випадково, відкрий «Налаштування» → «Приховані програми».</p></details>
 <details><summary>Що робити з кодом 62 або 70?</summary><p>Файл уже може бути підписаний. Залиш VPN увімкненим, підключись до Wi-Fi й повернись у Harness до завершення відліку. Якщо iOS просить доступ до локальної мережі, дозволь його. Не видаляй сертифікат через цю помилку.</p></details>
 <details><summary>Кому можна надсилати дані для входу?</summary><p>Нікому. Не публікуй пароль, коди Apple, файли сполучення чи конфігурацію VPN. Цей сайт не запитує дані Apple. Harness є незалежним проєктом та використовує сторонній сервіс Anisette для входу. Завантажуй лише ті IPA, яким довіряєш.</p></details>
 </section>
-</main>
-<footer><a class="brand" href="https://github.com/smokedevv"><img src="art/Harness.png" alt="">@smokedevv ↗</a><a href="notices.txt">Ліцензії</a><a href="https://github.com/smokedevv/Harness/issues">Повідомити про помилку ↗</a></footer>
-<script src="site.js"></script></body></html>
+</main></div>
+<footer><a class="brand" href="https://github.com/smokedevv"><img src="art/Harness.png" alt="">@smokedevv ↗</a><a data-t="licenses" href="notices.txt">Ліцензії</a><a data-t="report" href="https://github.com/iHarness/Harness-Website/issues/new?template=bug.yml">Повідомити про помилку ↗</a></footer>
+<script src="site.js?v=2"></script></body></html>

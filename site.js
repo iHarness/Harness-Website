@@ -1,18 +1,143 @@
-const options = {Harness:"Основна", Glass:"Скло", Midnight:"Північ", Anime:"Аніме", Winter:"Новорічна", Minimal:"Мінімалізм", Dark:"Темна", OLED:"OLED"};
-const art = document.querySelector("#art");
-Object.entries(options).forEach(([file, label],index)=>{
-  const button = document.createElement("button");
-  const img = document.createElement("img");
-  img.alt = label;
-  img.src = "art/"+file+".png";
-  button.append(img);
-  button.title = label;
-  button.setAttribute("aria-pressed",String(index===0));
-  button.onclick = ()=>{
-    for(const other of art.children) other.setAttribute("aria-pressed",String(other===button));
-    document.querySelector("#iconName").textContent = label+" · "+(index+1)+" із 8";
-    document.querySelector("#sample").src = img.src;
-    if(matchMedia("(max-width:760px)").matches) document.querySelector("#sample").scrollIntoView({block:"nearest"});
-  };
-  art.append(button);
+const one = selector => document.querySelector(selector);
+const every = selector => [...document.querySelectorAll(selector)];
+const root = document.documentElement;
+const files = ["Harness","Glass","Midnight","Anime","Winter","Minimal","Dark","OLED"];
+const keys = every("[data-t]");
+const uk = Object.fromEntries(keys.map(node=>[node.dataset.t,node.textContent]));
+const steps = every("article");
+const faq = every("details");
+const copy = {
+ uk: {...uk, title:document.title, light:"Світла тема", dark:"Темна тема", demo:"Демонстрація інтерфейсу",
+ icons:["Основна","Скло","Північ","Аніме","Новорічна","Мінімалізм","Темна","OLED"],of:"із",
+ renewal:"У Harness ця кнопка продовжує підпис. Увімкни VPN на iPhone перед поновленням.",
+ hide:"У цьому меню можна прибрати програму зі списку без видалення її IPA.",
+ sync:"Для звірки в Harness увімкни VPN і потягни список вниз на iPhone.",
+ steps:steps.map(el=>[el.querySelector("h3").textContent,el.lastChild.textContent]),
+ questions:faq.map(el=>[el.querySelector("summary").textContent,el.querySelector("p").textContent])},
+ en:{title:"Harness — IPA installer for iPhone",start:"Get started",faq:"FAQ",beta:"Beta",line1:"Your apps.",line2:"Your iPhone.",
+ lead:"Install IPA files and refresh signatures on your iPhone. For the initial setup, you’ll need a computer and a USB cable.",
+ ipa:"IPA for iPhone ↓",all:"All downloads ↗",near:"Next refresh",days:"7 days",date:"Jan 3, 2027",date2:"Jan 4, 2027",
+ add:"Add IPA",mine:"My apps",refresh:"Refresh",refreshAll:"Refresh all",compare:"Sync with iPhone",catalog:"Catalog",settings:"Settings",library:"Apps",pick:"Choose an icon",
+ file:"Choose a file from a trusted source and confirm installation on your phone.",first:"First steps",help:"Frequently asked questions",report:"Report a bug ↗",licenses:"Licenses",
+ light:"Light mode",dark:"Dark mode",demo:"Interactive preview",icons:["Default","Glass","Midnight","Anime","Holiday","Minimal","Dark","OLED"],of:"of",
+ renewal:"In Harness this button refreshes the signature. Enable the VPN on your iPhone first.",
+ hide:"This menu lets you hide an app without deleting its IPA file.",sync:"To sync in Harness, enable the VPN and pull down on the list.",
+ steps:[
+ ["Open Harness on your PC","Download the installer for Windows x64 or a DEB-based Linux x64 system. Connect your unlocked iPhone via USB and tap Trust."],
+ ["Set up your iPhone","Sign in with your Apple Account and install Harness on your iPhone. Open the app on your phone and follow the pairing instructions."],
+ ["Choose an IPA","Enable your configured VPN on your iPhone. Tap Add IPA, choose a file from a trusted source and confirm installation."]],
+ questions:[
+ ["Do I need my computer on the go?","After setup, you can try refreshing directly on your phone. You’ll need an internet connection and a VPN for Harness. If your iPhone refuses to connect on LTE, try Wi-Fi. Recovery may require a computer if Harness stops opening or the pairing expires."],
+ ["Which iOS version do I need?","Harness targets iOS 17.4 and later. Installation and renewal are experimental. An IPA file needs signing before installation. Opening it in Safari alone won’t install it."],
+ ["How do updates work?","The desktop app checks for updates on startup and asks before installing. On iPhone, enable both automatic refresh and new Harness versions in Settings. iOS chooses when to run background tasks. If you receive a reminder, tap Refresh all."],
+ ["Why is a deleted app still listed?","Enable your VPN and pull down to sync. If you can’t connect, tap … next to the app and remove it from the list to stop reminders and refreshes. Your IPA stays on your phone. To undo this, open Settings → Hidden apps."],
+ ["What should I do about error 62 or 70?","Your file may already be signed. Keep your VPN on, connect to Wi-Fi and return to Harness before the countdown ends. Grant local network access if prompted. Don’t revoke your certificate for this error."],
+ ["Who can I share login details with?","No one. Never post passwords, Apple codes, pairing files or VPN profiles. This website does not ask for your Apple credentials. Harness is an independent project that uses a third-party Anisette service for sign-in. Only install IPA files you trust."]]},
+ ru:{title:"Harness — установщик IPA для iPhone",start:"Как начать",faq:"Вопросы",beta:"Бета",line1:"Твои приложения.",line2:"Твой iPhone.",
+ lead:"Устанавливай IPA и продлевай подписи на iPhone. Для первого запуска подготовь компьютер и USB-кабель.",
+ ipa:"IPA для iPhone ↓",all:"Все файлы ↗",near:"Ближайшее обновление",days:"7 дней",date:"3 января 2027",date2:"4 января 2027",
+ add:"Добавить IPA",mine:"Мои приложения",refresh:"Обновить",refreshAll:"Обновить все",compare:"Сверить список с iPhone",catalog:"Каталог",settings:"Настройки",library:"Приложения",pick:"Выбери иконку",
+ file:"Выбери файл из надёжного источника и подтверди установку на телефоне.",first:"Первый запуск",help:"Частые вопросы",report:"Сообщить об ошибке ↗",licenses:"Лицензии",
+ light:"Светлая тема",dark:"Тёмная тема",demo:"Демонстрация интерфейса",icons:["Основная","Стекло","Полночь","Аниме","Новый год","Минимализм","Тёмная","OLED"],of:"из",
+ renewal:"В Harness эта кнопка продлевает подпись. Сначала включи VPN на iPhone.",
+ hide:"В этом меню можно убрать приложение из списка и сохранить его IPA.",sync:"Для сверки в Harness включи VPN и потяни список вниз на iPhone.",
+ steps:[
+ ["Открой Harness на ПК","Скачай установщик для Windows x64 или Linux x64 с поддержкой DEB. Подключи разблокированный iPhone кабелем и подтверди доверие."],
+ ["Настрой iPhone","Войди в аккаунт Apple и установи Harness на iPhone. Открой приложение на телефоне и выполни первое сопряжение по подсказкам."],
+ ["Выбери IPA","Включи настроенный VPN на iPhone. Нажми «Добавить IPA», выбери файл из надёжного источника и подтверди установку."]],
+ questions:[
+ ["Нужен ли компьютер в дороге?","После настройки можно попробовать продлить подпись с телефона. Нужны интернет и VPN для Harness. Если iPhone отклоняет соединение через LTE, попробуй Wi-Fi. Если Harness перестал открываться или сопряжение потеряно, для восстановления может потребоваться ПК."],
+ ["Какая версия iOS нужна?","Harness рассчитан на iOS 17.4 и новее. Установка и обновление остаются экспериментальными. Файл IPA нужно подписать. Открытие файла в Safari само по себе не устанавливает приложение."],
+ ["Как работают обновления?","На ПК Harness проверяет версию при запуске и спрашивает разрешение перед установкой. На iPhone в настройках включи «Обновлять автоматически» и «Новые версии Harness». iOS выбирает время фонового запуска. Если пришло напоминание, нажми «Обновить все»."],
+ ["Почему удалённая программа осталась в списке?","Включи VPN и потяни список вниз. Если связи нет, нажми «…» рядом с приложением → «Убрать из списка». Напоминания и обновления для него отключатся. IPA останется на телефоне. Вернуть приложение можно в разделе «Настройки» → «Скрытые приложения»."],
+ ["Что делать при ошибке 62 или 70?","Возможно, файл уже подписан. Оставь VPN включённым, подключись к Wi-Fi и вернись в Harness до конца отсчёта. Разреши доступ к локальной сети, если iOS попросит. Не удаляй сертификат из-за этой ошибки."],
+ ["Кому можно передавать данные входа?","Никому. Не публикуй пароль, коды Apple, файлы сопряжения и настройки VPN. Сайт не запрашивает данные Apple. Harness — независимый проект. Для входа используется сторонний сервис Anisette. Устанавливай только те IPA, которым доверяешь."]]}
+};
+
+function save(key,value){try{localStorage.setItem(key,value)}catch{}}
+let lang="uk";
+try{if(Object.hasOwn(copy,localStorage.harnessLang))lang=localStorage.harnessLang}catch{}
+let icon=0;
+let timer;
+function modeLabel(){
+ const label=root.dataset.mode==="light"?copy[lang].dark:copy[lang].light;
+ one("#mode").setAttribute("aria-label",label);
+ one("#mode").title=label;
+}
+one("#mode").onclick=()=>{
+ root.dataset.mode=root.dataset.mode==="light"?"dark":"light";
+ save("harnessMode",root.dataset.mode);
+ modeLabel();
+};
+function tab(id){
+ for(const button of every("[data-tab]")){
+   const active=button.dataset.tab===id;
+   button.setAttribute("aria-pressed",String(active));
+   document.getElementById(button.dataset.tab).hidden=!active;
+ }
+ one("#note").hidden=true;
+}
+for(const button of every("[data-tab]"))button.onclick=()=>tab(button.dataset.tab);
+function showNote(key){
+ const note=one("#note");
+ clearTimeout(timer);
+ note.textContent=copy[lang][key];
+ note.hidden=false;
+ timer=setTimeout(()=>note.hidden=true,4200);
+}
+every(".refresh").forEach(el=>el.onclick=()=>showNote("renewal"));
+one("#more").onclick=()=>showNote("hide");
+one(".compare").onclick=()=>showNote("sync");
+function paintIcons(){
+ const t=copy[lang];
+ every("#art button").forEach((button,i)=>{
+   button.setAttribute("aria-pressed",String(icon===i));
+   button.title=button.firstChild.alt=t.icons[i];
+ });
+ one("#iconName").textContent=t.icons[icon]+" · "+(icon+1)+" "+t.of+" "+files.length;
+ one("#sample").src="art/"+files[icon]+".png";
+}
+files.forEach((file,i)=>{
+ const button=document.createElement("button");
+ const img=document.createElement("img");
+ img.src="art/"+file+".png";
+ button.append(img);
+ button.onclick=()=>{
+   icon=i;
+   tab("library");
+   paintIcons();
+   one("#sample").scrollIntoView({block:"nearest"});
+ };
+ one("#art").append(button);
 });
+function translate(){
+ const t=copy[lang];
+ root.lang=one("#lang").value=lang;
+ document.title=t.title;
+ one("meta[name=description]").content=t.lead;
+ one("#art").setAttribute("aria-label",t.pick);
+ one("#more").setAttribute("aria-label",t.hide);
+ one(".phone").setAttribute("aria-label",t.demo);
+ one("#note").hidden=true;
+ keys.forEach(el=>el.textContent=t[el.dataset.t]);
+ steps.forEach((el,i)=>{
+   el.querySelector("h3").textContent=t.steps[i][0];
+   el.lastChild.textContent=t.steps[i][1];
+ });
+ faq.forEach((el,i)=>{
+   el.querySelector("summary").textContent=t.questions[i][0];
+   el.querySelector("p").textContent=t.questions[i][1];
+ });
+ modeLabel();
+ paintIcons();
+}
+one("#lang").onchange=e=>{lang=e.target.value;save("harnessLang",lang);translate()};
+translate();
+for(let i=0;i<52;i++){
+ const curve=document.createElementNS("http://www.w3.org/2000/svg","path");
+ curve.setAttribute("d","M0 "+(432+i*3)+" C 350 "+(450-i*13)+" 390 "+(100+i*12)+" 630 350 S 920 "+(180-i*6)+" 1300 "+(169+i*7));
+ curve.setAttribute("fill","none");
+ curve.setAttribute("stroke","url(#wave)");
+ curve.setAttribute("opacity",".38");
+ one("#waves").append(curve);
+}
