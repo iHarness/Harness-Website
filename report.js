@@ -1,5 +1,9 @@
 const endpoint=''
 const $=s=>document.querySelector(s)
+const local={
+ uk:['Скопіювати звіт','Скопійовано. Звіт нікуди не надіслано.','Не вдалося скопіювати. Виділи текст нижче вручну.','Дані залишаються на цьому пристрої. Приватне надсилання ще недоступне. Якщо вставиш звіт у GitHub Issues, його бачитимуть усі. Не додавай паролі, ключі чи особисті дані.'],
+ en:['Copy report','Copied. Nothing was sent.','Select and copy the text below manually.','Your draft stays on this device. Private delivery is not available yet. Anything you post on GitHub Issues is public. Leave out passwords, keys and personal details.'],
+ ru:['Скопировать отчёт','Скопировано. Отчёт никуда не отправлен.','Выдели и скопируй текст ниже вручную.','Данные остаются на устройстве. Приватная отправка пока недоступна. Если вставишь отчёт в GitHub Issues, его увидят все. Не добавляй пароли, ключи и личные данные.']}
 const form=$('form'),lang=$('#lang'),statusText=$('#status')
 const labels={
 uk:['Повідомити про помилку','Звіт бачать лише учасники iHarness. Не додавай Apple ID, паролі, ключі чи коди входу. Звіти зберігаються до 90 днів.','Платформа','Версія Harness','Що не працює?','Як повторити помилку?','Що ти натиснув, чого очікував і що побачив? Додай номер помилки, якщо є.','Надіслати звіт','Вхід для команди ↗','Звіт отримано. Номер звернення — ','Не вдалося надіслати. Текст збережено на цій сторінці. Спробуй пізніше.','Приватна форма ще не підключена. Поки що можна залишити публічне звернення без особистих даних.','Відкрити GitHub Issues ↗'],
@@ -11,23 +15,30 @@ function render(){
  document.documentElement.lang=lang.value
  document.title='Harness · '+t[0]
  $('h1').textContent=t[0]
- $('#privacy').textContent=t[endpoint?1:11]
+ $('#privacy').textContent=endpoint?t[1]:local[lang.value][3]
  document.querySelectorAll('label span').forEach((el,i)=>el.textContent=t[2+i])
  $('textarea').placeholder=t[6]
- $('button').textContent=t[7]
+ $('button').textContent=endpoint?t[7]:local[lang.value][0]
  $('#team').textContent=t[8]
  $('#team').href=endpoint+'/team'
  $('#team').hidden=!endpoint
  $('#backup').hidden=!!endpoint
  $('#backup').textContent=t[12]
- form.hidden=!endpoint||!!receipt
+ form.hidden=!!receipt
  statusText.textContent=receipt?t[9]+receipt:failed?t[10]:''
 }
 try{document.documentElement.dataset.mode=localStorage.harnessMode||'dark';if(Object.hasOwn(labels,localStorage.harnessLang))lang.value=localStorage.harnessLang}catch{}
 lang.onchange=()=>{try{localStorage.harnessLang=lang.value}catch{}render()}
 form.onsubmit=async e=>{
  e.preventDefault()
- if(!endpoint||$('button').disabled)return
+ if($('button').disabled)return
+ if(!endpoint){
+ const d=new FormData(form)
+ const report=[d.get('title'),d.get('platform')+' · Harness '+d.get('version'),d.get('details')].join('\n\n')
+ try{await navigator.clipboard.writeText(report);statusText.textContent=local[lang.value][1]}
+ catch{statusText.textContent=local[lang.value][2]+'\n\n'+report}
+ return
+ }
  $('button').disabled=true
  try{
  const res=await fetch(endpoint+'/reports',{method:'POST',body:new URLSearchParams(new FormData(form)),credentials:'omit',signal:AbortSignal.timeout(20000)})
