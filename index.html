@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Harness для iPhone. Встановлюй IPA, стеж за підписами та поновлюй їх із телефона. Початкове налаштування на Windows або Linux.">
+<title>Harness — інсталятор для iPhone</title>
+<link rel="icon" href="art/Harness.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="#top"><img src="art/Harness.png" alt="">Harness</a><a href="#start">Як почати</a><a href="#faq">Питання</a><a class="git" href="https://github.com/smokedevv/Harness">GitHub ↗</a></nav></header>
+<main id="top">
+<section class="hero"><div class="intro">
+<span class="badge">Harness 4.1 · Тестова версія</span>
+<h1>Твої програми.<br><em>Твій iPhone.</em></h1>
+<p>Встановлюй IPA, перевіряй строки підписів і поновлюй їх із телефона. Для першого запуску підготуй комп’ютер і USB-кабель.</p>
+<div class="buttons"><a class="button primary" href="#start">Як підготувати iPhone ↓</a></div><p>Готуємо файли версії 4.1 до завантаження.</p></div>
+<div class="demo">
+<div class="halo"></div>
+<div class="phone" aria-label="Ілюстрація інтерфейсу">
+<div class="bar">9:41 <i></i> <span>5G ▰</span></div>
+<div class="title">Harness <span>◎　?</span></div>
+<div class="deadline">◷　Найближче поновлення<strong>5 днів</strong>Harness · 14 січня</div>
+<div class="add">＋　Додати IPA</div>
+<div class="apps">Мої програми <span>Оновити всі</span></div>
+<div class="row"><img id="sample" src="art/Harness.png" alt="">Harness <small>Оновити</small></div>
+<div class="row"><b>✦</b>Нотатки <small>Оновити</small></div>
+<div class="dock"><span>▦</span><span>⊞</span><span>⚙</span></div>
+</div>
+</div></section>
+<section class="icons"><div><h2>Обери іконку</h2><p id="iconName" aria-live="polite">Основна · 1 із 8</p></div><div id="art" role="group" aria-label="Варіанти іконок"></div></section>
+<section id="start"><h2>Перший запуск</h2><div class="steps">
+<article><strong>01</strong><h3>Відкрий Harness на ПК</h3>Завантаж інсталятор для Windows x64 або Linux x64 з підтримкою DEB. Підключи розблокований iPhone кабелем і підтвердь довіру.</article>
+<article><strong>02</strong><h3>Налаштуй iPhone</h3>Увійди в обліковий запис Apple й натисни «Встановити Harness на iPhone». Відкрий Harness на телефоні та пройди перше сполучення за підказками.</article>
+<article><strong>03</strong><h3>Вибери IPA</h3>Увімкни налаштований VPN на iPhone. Натисни «Добавить IPA», вибери файл із надійного джерела й підтвердь встановлення.</article>
+</div></section>
+<section id="faq"><h2>Часті питання</h2>
+<details open><summary>Чи потрібен комп’ютер у дорозі?</summary><p>Після налаштування можна спробувати поновити підпис із телефона. Потрібні інтернет і VPN для Harness. Якщо iPhone відхиляє з’єднання через LTE, спробуй Wi-Fi. Якщо Harness більше не запускається або сполучення втрачено, для відновлення може знадобитися ПК.</p></details>
+<details><summary>Яка версія iOS потрібна?</summary><p>Збірку розраховано на iOS 17.4 і новіші версії. Встановлення та поновлення залишаються експериментальними. Файл IPA потрібно підписати. Відкриття файлу в Safari саме по собі не встановлює програму.</p></details>
+<details><summary>Як працюють оновлення?</summary><p>На ПК Harness перевіряє версію під час запуску й запитує дозвіл на встановлення. На iPhone у «Настройки» окремо ввімкни «Обновлять автоматически» і «Новые версии Harness». iOS обирає час фонової спроби. Якщо прийшло нагадування, натисни «Обновить все».</p></details>
+<details><summary>Що робити з кодом 62 або 70?</summary><p>Файл уже може бути підписаний. Залиш VPN увімкненим, підключись до Wi-Fi й повернись у Harness до завершення відліку. Якщо iOS просить доступ до локальної мережі, дозволь його. Не видаляй сертифікат через цю помилку.</p></details>
+<details><summary>Кому можна надсилати дані для входу?</summary><p>Нікому. Не публікуй пароль, коди Apple, файли сполучення чи конфігурацію VPN. Цей сайт не запитує дані Apple. Harness є незалежним проєктом та використовує сторонній сервіс Anisette для входу. Завантажуй лише ті IPA, яким довіряєш.</p></details>
+</section>
+</main>
+<footer><a class="brand" href="https://github.com/smokedevv"><img src="art/Harness.png" alt="">@smokedevv ↗</a><a href="notices.txt">Ліцензії</a><a href="https://github.com/smokedevv/Harness/issues">Повідомити про помилку ↗</a></footer>
+<script src="site.js"></script></body></html>
