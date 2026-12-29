@@ -14,7 +14,7 @@ const copy = {
  sync:"Для звірки в Harness увімкни VPN і потягни список вниз на iPhone.",
  steps:steps.map(el=>[el.querySelector("h3").textContent,el.lastChild.textContent]),
  questions:faq.map(el=>[el.querySelector("summary").textContent,el.querySelector("p").textContent])},
- en:{title:"Harness — IPA installer for iPhone",start:"Get started",faq:"FAQ",beta:"Beta",line1:"Your apps.",line2:"Your iPhone.",
+ en:{title:"Harness — IPA installer for iPhone",start:"Get started",faq:"FAQ",download:"Download",get:"Download Harness",choose:"Select your computer’s operating system. Harness will download the latest iPhone version for you.",
  lead:"Install IPA files and refresh signatures on your iPhone. For the initial setup, you’ll need a computer and a USB cable.",
  ipa:"IPA for iPhone ↓",all:"All downloads ↗",near:"Next refresh",days:"7 days",date:"Jan 3, 2027",date2:"Jan 4, 2027",
  add:"Add IPA",mine:"My apps",refresh:"Refresh",refreshAll:"Refresh all",compare:"Sync with iPhone",catalog:"Catalog",settings:"Settings",library:"Apps",pick:"Choose an icon",
@@ -33,7 +33,7 @@ const copy = {
  ["Why is a deleted app still listed?","Enable your VPN and pull down to sync. If you can’t connect, tap … next to the app and remove it from the list to stop reminders and refreshes. Your IPA stays on your phone. To undo this, open Settings → Hidden apps."],
  ["What should I do about error 62 or 70?","Your file may already be signed. Keep your VPN on, connect to Wi-Fi and return to Harness before the countdown ends. Grant local network access if prompted. Don’t revoke your certificate for this error."],
  ["Who can I share login details with?","No one. Never post passwords, Apple codes, pairing files or VPN profiles. This website does not ask for your Apple credentials. Harness is an independent project that uses a third-party Anisette service for sign-in. Only install IPA files you trust."]]},
- ru:{title:"Harness — установщик IPA для iPhone",start:"Как начать",faq:"Вопросы",beta:"Бета",line1:"Твои приложения.",line2:"Твой iPhone.",
+ ru:{title:"Harness — установщик IPA для iPhone",start:"Как начать",faq:"Вопросы",download:"Скачать",get:"Скачать Harness",choose:"Выбери систему компьютера. Harness сам загрузит последнюю версию для iPhone.",
  lead:"Устанавливай IPA и продлевай подписи на iPhone. Для первого запуска подготовь компьютер и USB-кабель.",
  ipa:"IPA для iPhone ↓",all:"Все файлы ↗",near:"Ближайшее обновление",days:"7 дней",date:"3 января 2027",date2:"4 января 2027",
  add:"Добавить IPA",mine:"Мои приложения",refresh:"Обновить",refreshAll:"Обновить все",compare:"Сверить список с iPhone",catalog:"Каталог",settings:"Настройки",library:"Приложения",pick:"Выбери иконку",
@@ -133,11 +133,11 @@ function translate(){
 }
 one("#lang").onchange=e=>{lang=e.target.value;save("harnessLang",lang);translate()};
 translate();
-for(let i=0;i<52;i++){
- const curve=document.createElementNS("http://www.w3.org/2000/svg","path");
- curve.setAttribute("d","M0 "+(432+i*3)+" C 350 "+(450-i*13)+" 390 "+(100+i*12)+" 630 350 S 920 "+(180-i*6)+" 1300 "+(169+i*7));
+for (let i = 0; i < 42; i++) {
+ const curve = document.createElementNS("http://www.w3.org/2000/svg","path");
+ curve.setAttribute("d", `M-100 ${535+i*3} C 370 ${545-i*6} 560 ${610-i*4} 810 ${315+i*4} S 1160 ${80-i*3} 1540 ${175+i*4}`);
  curve.setAttribute("fill","none");
  curve.setAttribute("stroke","url(#wave)");
- curve.setAttribute("opacity",".38");
+ curve.setAttribute("opacity",".24");
  one("#waves").append(curve);
 }

@@ -166,3 +166,85 @@ option {
     color: var(--accent);
   }
 }
+
+/* Landing page */
+.landing {
+  background: radial-gradient(ellipse 60% 460px at 78% 390px,#172c67,transparent),
+              linear-gradient(155deg,#10152d,transparent 800px),#080b17;
+}
+[data-mode=light] .landing {
+  background: radial-gradient(ellipse 60% 500px at 76% 365px,#bbd5ff,transparent),#f5f8ff;
+}
+.landing header {padding:22px 0 6px;position:relative;z-index:2}
+.landing nav {
+  width:min(740px,94%);min-height:62px;padding:8px 13px 8px 20px;
+  border:1px solid var(--line);border-radius:38px;
+  background:color-mix(in srgb,var(--bg) 60%,white 4%);
+  box-shadow:0 10px 32px #050b2112;
+}
+.landing nav .brand {font-size:1.14rem}
+.landing nav img {width:34px}
+.landing .controls {padding:0;background:transparent;border:0}
+.landing #lang {border-radius:22px;min-height:38px}
+.landing .hero {
+  grid-template-columns:1fr 1fr;
+  min-height:clamp(700px,calc(100svh - 94px),925px);
+  padding:70px 0 94px;
+}
+.intro {position:relative;z-index:1}
+.landing h1,html[lang=ru] .landing h1 {
+  font:750 clamp(74px,7.4vw,112px)/1.05 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  letter-spacing:-.072em;margin:0 0 20px;
+}
+.landing .intro p {font-size:clamp(17px,1.45vw,21px);max-width:485px;line-height:1.58}
+.landing .button {border-radius:40px;padding:14px 25px;font-size:1rem}
+.landing .primary {background:linear-gradient(115deg,#5857f6,#1372fa);box-shadow:0 8px 32px #374ffe40}
+.landing .demo {perspective:1450px}
+.landing .phone {
+  transform:rotate(-23deg) rotateY(-13deg) rotateX(7deg) scale(1.07);
+  border-color:#07080b;
+  outline:1px solid #f3f6ff91;
+  box-shadow:-2px 1px 0 2px #737a94,-6px 2px 0 3px #282e42,-9px 4px 0 2px #666b7a,
+             -12px 6px 0 1px #10131e,-35px 50px 65px #02051475,0 0 96px #344dff32;
+  background:linear-gradient(154deg,#15161e,#000 28%);
+}
+.phone::after {
+  content:"";position:absolute;bottom:4px;left:33%;width:34%;height:3px;
+  background:#fff;border-radius:6px;pointer-events:none;
+}
+.landing #waves {width:250%;left:-90%;height:120%;mask-image:linear-gradient(90deg,transparent 8%,black 59%)}
+#downloads {
+  display:flex;align-items:center;justify-content:space-between;gap:30px;
+  padding:60px 0;border-top:1px solid var(--line);scroll-margin:32px;
+}
+#downloads p {margin-top:14px;max-width:430px;font-size:1.08rem}
+#downloads .buttons {margin:0 0 18px}
+#downloads .meta {justify-content:center}
+.landing .icons {padding:38px;border-radius:28px}
+.landing #start {padding-block:94px 20px}
+.landing .steps {gap:36px}
+.landing article {background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0}
+.landing article strong {font-size:1.7rem;letter-spacing:-.05em}
+.landing #faq {padding-bottom:36px}
+@media(max-width:1040px){
+ .landing .phone {transform:rotate(-14deg) scale(.93)}
+ #downloads {flex-direction:column;text-align:center}
+ #downloads .buttons {justify-content:center}
+}
+@media(max-width:790px){
+ .landing .hero {padding:62px 0 64px;gap:44px}
+ .landing h1,html[lang=ru] .landing h1 {font-size:clamp(56px,14vw,82px)}
+ .landing .phone {transform:rotate(-6deg) scale(.96)}
+ .landing #waves {width:170%;left:-35%;mask-image:none}
+ .landing .icons {padding:28px 12px}
+ .landing .steps {gap:10px}
+ .landing nav {padding:6px 10px;min-height:56px}
+ .landing .button {width:auto;font-size:.94rem;gap:7px;padding:13px 17px}
+ .landing .buttons {justify-content:center}
+ .landing .intro .buttons {margin-bottom:0}
+}
+@media(max-width:400px){
+ .landing .button {font-size:.88rem;padding:13px 12px}
+ .landing .phone {transform:none}
+ .landing .buttons {gap:7px}
+}
