@@ -136,32 +136,76 @@ function translate(){
 }
 one("#lang").onchange=e=>{lang=e.target.value;save("harnessLang",lang);translate()};
 translate();
-for (let i = 0; i < 42; i++) {
- const curve = document.createElementNS("http://www.w3.org/2000/svg","path");
- curve.setAttribute("d", `M-100 ${535+i*3} C 370 ${545-i*6} 560 ${610-i*4} 810 ${315+i*4} S 1160 ${80-i*3} 1540 ${175+i*4}`);
- curve.setAttribute("fill","none");
- curve.setAttribute("stroke","url(#wave)");
- curve.setAttribute("opacity",".24");
- one("#waves").append(curve);
- if (i % 10 === 1) {
-   const trail = curve.cloneNode();
-   trail.classList.add("light-trail");
-   trail.setAttribute("pathLength","1");
-   trail.setAttribute("stroke-width","2");
-   trail.setAttribute("opacity",".75");
-   trail.style.animationDelay = (-i * .17) + "s";
-   one("#waves").append(trail);
+
+// Neighbouring curves share a moving centre line. The ribbon widens and
+// narrows gradually, without crossing strands or moving the entire backdrop.
+function animateRibbon() {
+ const waves = one("#waves");
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+ const count = 24;
+ const strands = Array.from({length: count}, (_, index) => {
+   const path = document.createElementNS(waves.namespaceURI, "path");
+   const edge = Math.abs(2 * index / (count - 1) - 1);
+   path.setAttribute("opacity", (0.08 + 0.25 * (1 - edge ** 2)).toFixed(3));
+   waves.append(path);
+   return path;
+ });
+ let visible = true;
+ let frame = 0;
+ let previous = 0;
+ let time = 0;
+
+ function draw() {
+   const swell = Math.sin(time * 0.62);
+   const drift = Math.sin(time * 0.42 + 1.5);
+   const crest = Math.cos(time * 0.54);
+   strands.forEach((path, index) => {
+     const offset = index / (count - 1) - 0.5;
+     const left = 480 + 35 * swell + offset * (105 + 28 * drift);
+     const middle = 333 + 44 * crest + offset * (78 + 32 * swell);
+     const right = 155 + 48 * drift + offset * (155 + 38 * crest);
+     const slope = 200 + 46 * swell - offset * 45;
+     path.setAttribute("d",
+       `M -150 ${left} C 245 ${left - 115 * crest} 520 ${middle + slope} 780 ${middle}` +
+       ` S 1160 ${right - 65 * swell} 1550 ${right}`);
+   });
  }
+
+ function tick(now) {
+   if (!previous) previous = now;
+   const elapsed = now - previous;
+   if (elapsed >= 32) {
+     time += Math.min(elapsed, 80) / 1000;
+     previous = now;
+     draw();
+   }
+   frame = requestAnimationFrame(tick);
+ }
+
+ function updatePlayback() {
+   cancelAnimationFrame(frame);
+   previous = 0;
+   if (visible && !document.hidden && !reduce.matches) frame = requestAnimationFrame(tick);
+ }
+
+ draw();
+ if ("IntersectionObserver" in window) {
+   new IntersectionObserver(([entry]) => {
+     visible = entry.isIntersecting;
+     updatePlayback();
+   }).observe(one(".hero"));
+ }
+ reduce.addEventListener("change", updatePlayback);
+ document.addEventListener("visibilitychange", updatePlayback);
+ updatePlayback();
 }
+animateRibbon();
 
 if ("IntersectionObserver" in window) {
- const hero = one(".hero");
  const observer = new IntersectionObserver(entries => {
    for (const entry of entries) {
      const element = entry.target;
-     if (element === hero) {
-       hero.classList.toggle("offscreen", !entry.isIntersecting);
-     } else if (entry.isIntersecting) {
+     if (entry.isIntersecting) {
        observer.unobserve(element);
        if (entry.boundingClientRect.top > 0 && !element.matches(":focus-within")) {
          element.classList.add("arriving");
@@ -169,7 +213,6 @@ if ("IntersectionObserver" in window) {
      }
    }
  });
- observer.observe(hero);
  every("#downloads, .icons, #start h2, .steps article, #faq h2, details").forEach(element => {
    if (element.matches("article")) {
      element.style.setProperty("--delay", (steps.indexOf(element) * 90) + "ms");
