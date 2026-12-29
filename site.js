@@ -116,6 +116,7 @@ files.forEach((file,i)=>{
 function translate(){
  const t=copy[lang];
  root.lang=one("#lang").value=lang;
+ one("[data-t=support]").href="support.html#"+lang;
  document.title=t.title;
  one("meta[name=description]").content=t.lead;
  one("#art").setAttribute("aria-label",t.pick);

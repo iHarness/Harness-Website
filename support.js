@@ -1,5 +1,5 @@
 // Only a public jar link belongs here. Never derive the recipient from the URL.
-const jar = ""
+const jar = "https://send.monobank.ua/jar/3qQmoQcFPx"
 const copy = {
   uk: ["Підтримати Harness", "Harness безкоштовний. Ти можеш підтримати розробку, поставити зірку на GitHub або розповісти, що варто виправити.", "Підтримати через mono ↗", "Суму обираєш на сторінці mono. Внесок добровільний і не відкриває додаткових функцій.", "Прийом донатів ще не відкрито.", "☆ Поставити зірку на GitHub", "Повідомити про помилку"],
   en: ["Support Harness", "Harness is free. You can support development, star the project on GitHub or tell us what needs fixing.", "Donate via mono ↗", "Choose an amount on mono. Donations are optional and do not unlock extra features.", "Donations are not open yet.", "☆ Star on GitHub", "Report a bug"],
