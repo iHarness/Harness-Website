@@ -28,6 +28,14 @@ function render(){
  statusText.textContent=receipt?t[9]+receipt:failed?t[10]:''
 }
 try{document.documentElement.dataset.mode=localStorage.harnessMode||'dark';if(Object.hasOwn(labels,localStorage.harnessLang))lang.value=localStorage.harnessLang}catch{}
+// Only prefill non-sensitive metadata. The person writing the report submits it.
+const preset = new URLSearchParams(location.hash.slice(1))
+const platform = preset.get('platform')
+const version = preset.get('version') || ''
+const language = preset.get('lang')
+if (['iPhone', 'Windows', 'Linux', 'Web'].includes(platform)) form.elements.platform.value = platform
+if (/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(version)) form.elements.version.value = version
+if (Object.hasOwn(labels, language)) lang.value = language
 lang.onchange=()=>{try{localStorage.harnessLang=lang.value}catch{}render()}
 form.onsubmit=async e=>{
  e.preventDefault()
