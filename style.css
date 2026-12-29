@@ -175,17 +175,92 @@ option {
 [data-mode=light] .landing {
   background: radial-gradient(ellipse 60% 500px at 76% 365px,#bbd5ff,transparent),#f5f8ff;
 }
-.landing header {padding:22px 0 6px;position:relative;z-index:2}
+/* The header keeps its height while the glass bar contracts above the page. */
+.landing header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: calc(22px + env(safe-area-inset-top)) 0 6px;
+  pointer-events: none;
+}
 .landing nav {
-  width:min(740px,94%);min-height:62px;padding:8px 13px 8px 20px;
-  border:1px solid var(--line);border-radius:38px;
-  background:color-mix(in srgb,var(--bg) 60%,white 4%);
-  box-shadow:0 10px 32px #050b2112;
+  --glass: #151e38;
+  --edge: #ffffff38;
+  --sheen: #bcd9ff30;
+  --spot: 22%;
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  width: min(740px,94%);
+  min-height: 62px;
+  padding: 8px 13px 8px 20px;
+  border: 1px solid var(--edge);
+  border-radius: 38px;
+  background: var(--glass);
+  box-shadow: inset 0 1px 1px #ffffff54, inset 0 -1px 1px #ffffff14,
+              0 10px 35px #03091c33, 0 2px 6px #03091c15;
+}
+[data-mode=light] .landing nav {
+  --glass: #f3f7ff;
+  --edge: #ffffffd9;
+  --sheen: #ffffffb8;
+  box-shadow: inset 0 1px 2px white, inset 0 -1px 2px #8199ca42,
+              0 10px 35px #233e8424, 0 0 0 1px #708ab71f;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .landing nav {
+    background: color-mix(in srgb, var(--glass) 64%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    backdrop-filter: blur(24px) saturate(175%);
+  }
+}
+.landing nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 155px 80px at var(--spot) 0%, var(--sheen), transparent),
+              linear-gradient(168deg,#ffffff18,transparent 48%,#8cbeff0d);
+  pointer-events: none;
 }
 .landing nav .brand {font-size:1.14rem}
 .landing nav img {width:34px}
 .landing .controls {padding:0;background:transparent;border:0}
-.landing #lang {border-radius:22px;min-height:38px}
+.landing #lang {border-radius:22px;min-height:38px;background-color:var(--panel)}
+.landing nav a:not(.brand), .landing #mode {
+  position: relative;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+.landing nav a:not(.brand)::before, .landing #mode::before {
+  content: "";
+  position: absolute;
+  inset: -8px -11px;
+  background: color-mix(in srgb,var(--ink) 9%,transparent);
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+}
+.landing #mode::before {inset:0}
+.landing nav a:is(:hover,:focus-visible)::before,
+.landing #mode:is(:hover,:focus-visible)::before {opacity:1}
+.landing header.compact nav {
+  width: min(668px,92%);
+  min-height: 54px;
+  padding-block: 5px;
+  transform: translateY(-12px);
+}
+.landing :is(#top,#downloads,#art,#faq,#start) {
+  scroll-margin-top: calc(90px + env(safe-area-inset-top));
+}
+@media (prefers-reduced-motion:no-preference) {
+  .landing nav {
+    transition: width .45s var(--ease-out), transform .45s var(--ease-out),
+                min-height .45s var(--ease-out), padding .45s var(--ease-out);
+  }
+  .landing nav a::before, .landing #mode::before {transition: opacity .2s}
+}
 .landing .hero {
   grid-template-columns:1fr 1fr;
   min-height:clamp(700px,calc(100svh - 94px),925px);
@@ -239,6 +314,8 @@ option {
  .landing .icons {padding:28px 12px}
  .landing .steps {gap:10px}
  .landing nav {padding:6px 10px;min-height:56px}
+ .landing header.compact nav {width:min(550px,94%);min-height:50px}
+ .landing nav a:not(.brand)::before {inset:-7px}
  .landing .button {width:auto;font-size:.94rem;gap:7px;padding:13px 17px}
  .landing .buttons {justify-content:center}
  .landing .intro .buttons {margin-bottom:0}

@@ -177,3 +177,20 @@ if ("IntersectionObserver" in window) {
    observer.observe(element);
  });
 }
+
+const header = one("header");
+const navbar = one("nav");
+function updateNavbar() {
+ header.classList.toggle("compact", window.scrollY > 48);
+}
+updateNavbar();
+window.addEventListener("scroll", updateNavbar, {passive:true});
+window.addEventListener("pageshow", updateNavbar);
+
+const glassMotion = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+navbar.addEventListener("pointermove", event => {
+ if (!glassMotion.matches) return;
+ const bounds = navbar.getBoundingClientRect();
+ navbar.style.setProperty("--spot", (event.clientX - bounds.left) + "px");
+});
+navbar.addEventListener("pointerleave", () => navbar.style.removeProperty("--spot"));
