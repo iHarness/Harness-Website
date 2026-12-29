@@ -106,7 +106,10 @@ files.forEach((file,i)=>{
    icon=i;
    tab("library");
    paintIcons();
-   one("#sample").scrollIntoView({block:"nearest"});
+   const sample = one("#sample");
+   sample.scrollIntoView({block:"nearest"});
+   sample.classList.remove("changed");
+   requestAnimationFrame(() => requestAnimationFrame(() => sample.classList.add("changed")));
  };
  one("#art").append(button);
 });
@@ -140,4 +143,37 @@ for (let i = 0; i < 42; i++) {
  curve.setAttribute("stroke","url(#wave)");
  curve.setAttribute("opacity",".24");
  one("#waves").append(curve);
+ if (i % 10 === 1) {
+   const trail = curve.cloneNode();
+   trail.classList.add("light-trail");
+   trail.setAttribute("pathLength","1");
+   trail.setAttribute("stroke-width","2");
+   trail.setAttribute("opacity",".75");
+   trail.style.animationDelay = (-i * .17) + "s";
+   one("#waves").append(trail);
+ }
+}
+
+if ("IntersectionObserver" in window) {
+ const hero = one(".hero");
+ const observer = new IntersectionObserver(entries => {
+   for (const entry of entries) {
+     const element = entry.target;
+     if (element === hero) {
+       hero.classList.toggle("offscreen", !entry.isIntersecting);
+     } else if (entry.isIntersecting) {
+       observer.unobserve(element);
+       if (entry.boundingClientRect.top > 0 && !element.matches(":focus-within")) {
+         element.classList.add("arriving");
+       }
+     }
+   }
+ });
+ observer.observe(hero);
+ every("#downloads, .icons, #start h2, .steps article, #faq h2, details").forEach(element => {
+   if (element.matches("article")) {
+     element.style.setProperty("--delay", (steps.indexOf(element) * 90) + "ms");
+   }
+   observer.observe(element);
+ });
 }
