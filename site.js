@@ -14,7 +14,7 @@ const copy = {
  sync:"Для звірки в Harness увімкни VPN і потягни список вниз на iPhone.",
  steps:steps.map(el=>[el.querySelector("h3").textContent,el.lastChild.textContent]),
  questions:faq.map(el=>[el.querySelector("summary").textContent,el.querySelector("p").textContent])},
- en:{title:"Harness — IPA installer for iPhone",start:"Get started",faq:"FAQ",download:"Download",get:"Download Harness",choose:"Select your computer’s operating system. Harness will download the latest iPhone version for you.",
+ en:{today:"Today",quick:"Quick actions",filesAction:"Choose IPA in Files",vpnCheck:"Check VPN",account:"Apple account",signing:"Signing and reminders",title:"Harness — IPA installer for iPhone",start:"Get started",faq:"FAQ",download:"Download",get:"Download Harness",choose:"Select your computer’s operating system. Harness will download the latest iPhone version for you.",
  lead:"Install IPA files and refresh signatures on your iPhone. For the initial setup, you’ll need a computer and a USB cable.",
  ipa:"IPA for iPhone ↓",all:"All downloads ↗",near:"Next refresh",days:"7 days",date:"Jan 3, 2027",date2:"Jan 4, 2027",
  add:"Add IPA",mine:"My apps",refresh:"Refresh",refreshAll:"Refresh all",compare:"Sync with iPhone",catalog:"Catalog",settings:"Settings",library:"Apps",pick:"Choose an icon",
@@ -33,7 +33,7 @@ const copy = {
  ["Why is a deleted app still listed?","Enable your VPN and pull down to sync. If you can’t connect, tap … next to the app and remove it from the list to stop reminders and refreshes. Your IPA stays on your phone. To undo this, open Settings → Hidden apps."],
  ["What should I do about error 62 or 70?","Your file may already be signed. Keep your VPN on, connect to Wi-Fi and return to Harness before the countdown ends. Grant local network access if prompted. Don’t revoke your certificate for this error."],
  ["Who can I share login details with?","No one. Never post passwords, Apple codes, pairing files or VPN profiles. This website does not ask for your Apple credentials. Harness is an independent project that uses a third-party Anisette service for sign-in. Only install IPA files you trust."]]},
- ru:{title:"Harness — установщик IPA для iPhone",start:"Как начать",faq:"Вопросы",download:"Скачать",get:"Скачать Harness",choose:"Выбери систему компьютера. Harness сам загрузит последнюю версию для iPhone.",
+ ru:{today:"Сегодня",quick:"Быстрые действия",filesAction:"Выбрать IPA в Файлах",vpnCheck:"Проверить VPN",account:"Аккаунт Apple",signing:"Подпись и напоминания",title:"Harness — установщик IPA для iPhone",start:"Как начать",faq:"Вопросы",download:"Скачать",get:"Скачать Harness",choose:"Выбери систему компьютера. Harness сам загрузит последнюю версию для iPhone.",
  lead:"Устанавливай IPA и продлевай подписи на iPhone. Для первого запуска подготовь компьютер и USB-кабель.",
  ipa:"IPA для iPhone ↓",all:"Все файлы ↗",near:"Ближайшее обновление",days:"7 дней",date:"3 января 2027",date2:"4 января 2027",
  add:"Добавить IPA",mine:"Мои приложения",refresh:"Обновить",refreshAll:"Обновить все",compare:"Сверить список с iPhone",catalog:"Каталог",settings:"Настройки",library:"Приложения",pick:"Выбери иконку",
@@ -252,6 +252,11 @@ const releaseCopy={
 };
 let counts;
 function renderCounts(){
+ one("#change500").textContent={
+  uk:"На iPhone відкрий «Сьогодні» для швидких дій або шукай програму у своїй бібліотеці. На ПК пройди три кроки налаштування та перетягни IPA у вікно Harness.",
+  ru:"Открой «Сегодня» для быстрых действий или найди приложение в библиотеке. На ПК пройди три шага настройки и перетащи IPA в окно Harness.",
+  en:"Use Today for quick actions or search your apps on iPhone. On desktop, follow the three setup steps and drag an IPA into Harness."
+ }[lang];
  one("#change472").textContent={
   uk:"Під час першого запуску Harness переносить сполучення і ключ підпису разом. Достатньо звірити код та підтвердити на ПК.",
   ru:"При первом запуске Harness переносит подключение и ключ подписи вместе. Достаточно сверить код и подтвердить на ПК.",

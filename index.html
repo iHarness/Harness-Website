@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Harness для iPhone. Встановлюй IPA, стеж за підписами та поновлюй їх із телефона. Початкове налаштування на Windows або Linux.">
 <title>Harness — інсталятор для iPhone</title>
-<link rel="icon" href="art/Harness.png"><link rel="stylesheet" href="style.css?v=9">
+<link rel="icon" href="art/Harness.png"><link rel="stylesheet" href="style.css?v=10">
 <script>
 try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"} catch {}
 </script>
@@ -28,8 +28,14 @@ try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"}
 <div class="phone">
 <div class="bar">9:41 <i></i><span>▴ 5G ▰</span></div>
 <div class="top">Harness <span><a href="#start" aria-label="VPN">◎</a><a href="#faq" aria-label="FAQ">?</a></span></div>
-<div id="library">
+<div id="today">
+<h3 data-t="today">Сьогодні</h3>
 <div class="deadline"><span data-t="near">Найближче поновлення</span><strong data-t="days">7 днів</strong>Sol • <span data-t="date">3 січня 2027</span> · 17:29</div>
+<a class="add" href="#start"><span data-t="add">Додати IPA</span></a>
+<h4 data-t="quick">Швидкі дії</h4>
+<div class="shortcuts"><button class="refresh" data-t="refreshAll">Оновити всі</button><a href="#start" data-t="filesAction">Вибрати IPA у Файлах</a><a href="#faq" data-t="vpnCheck">Перевірити VPN</a></div>
+</div>
+<div id="library" hidden>
 <a class="add" href="#start"><span data-t="add">Додати IPA</span></a>
 <div class="apps"><span data-t="mine">Мої програми</span><button class="refresh" data-t="refreshAll">Оновити всі</button></div>
 <div class="row"><b>✦</b><div>Sol <small data-t="date">3 січня 2027</small></div><button class="refresh" data-t="refresh">Оновити</button><button id="more">•••</button></div>
@@ -37,11 +43,12 @@ try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"}
 <button class="compare" data-t="compare">Звірити список з iPhone</button>
 </div>
 <div id="catalog" hidden><h3 data-t="catalog">Каталог</h3><a class="add" href="#start"><span data-t="add">Додати IPA</span></a><p data-t="file">Вибери файл із надійного джерела та підтвердь встановлення на телефоні.</p></div>
-<div id="settings" hidden><h3 data-t="settings">Налаштування</h3><a href="#art" data-t="pick">Обери іконку</a><a href="#faq" data-t="help">Часті питання</a><a href="report.html" data-t="report">Повідомити про помилку ↗</a></div>
+<div id="settings" hidden><h3 data-t="settings">Налаштування</h3><a href="#start" data-t="account">Акаунт Apple</a><a href="#faq" data-t="signing">Підпис і нагадування</a><a href="#art" data-t="pick">Обери іконку</a><a href="#faq" data-t="help">Часті питання</a><a href="report.html" data-t="report">Повідомити про помилку ↗</a></div>
 <div id="note" role="status" hidden></div>
 <div class="dock">
-<button aria-pressed="true" data-tab="library"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg><span data-t="library">Програми</span></button>
+<button aria-pressed="true" data-tab="today"><svg viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="2"><rect x="2" y="4" width="16" height="14" rx="3"/><path d="M2 9h16M6 1v6m8-6v6"/></svg><span data-t="today">Сьогодні</span></button>
 <button aria-pressed="false" data-tab="catalog"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="6" width="16" height="13" rx="3"/><path d="M4 3h12v2H4zM6 0h8v2H6z"/></svg><span data-t="catalog">Каталог</span></button>
+<button aria-pressed="false" data-tab="library"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg><span data-t="library">Програми</span></button>
 <button aria-pressed="false" data-tab="settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><circle cx="10" cy="10" r="6" stroke-width="4"/><circle cx="10" cy="10" r="8" stroke-width="4" stroke-dasharray="3.28 3"/></svg><span data-t="settings">Налаштування</span></button>
 </div></div></div></section>
 <section id="downloads"><div><h2 data-t="get">Завантажити Harness</h2><p data-t="choose">Обери систему свого комп’ютера. Harness сам завантажить останню версію для iPhone.</p></div>
@@ -60,6 +67,7 @@ try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"}
 <section id="updates">
  <div class="release-log">
   <h2 id="whats-new">Що нового</h2>
+  <a href="https://github.com/iHarness/Harness-Website/releases/tag/v5.0.0"><strong>5.0.0 <span>iPhone · Windows · Linux ↗</span></strong><p id="change500"></p></a>
   <a href="https://github.com/iHarness/Harness-Website/releases/tag/v4.7.2"><strong>4.7.2 <span>iPhone · Windows · Linux ↗</span></strong><p id="change472"></p></a>
   <a href="https://github.com/iHarness/Harness-Website/releases/tag/v4.7.1"><strong>4.7.1 <span>iPhone · Windows · Linux ↗</span></strong><p id="change471"></p></a>
   <a href="https://github.com/iHarness/Harness-Website/releases/tag/v4.7.0"><strong>4.7.0 <span>iPhone ↗</span></strong><p id="change47"></p></a>
@@ -86,4 +94,4 @@ try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"}
 </section>
 </main></div>
 <footer><a class="brand" href="https://github.com/smokedevv"><img src="art/Harness.png" alt="">@smokedevv ↗</a><a data-t="licenses" href="notices.txt">Ліцензії</a><a data-t="support" href="support.html">♡ Підтримати Harness</a><a data-t="report" href="report.html">Повідомити про помилку ↗</a></footer>
-<script src="site.js?v=13"></script></body></html>
+<script src="site.js?v=14"></script></body></html>

@@ -404,3 +404,14 @@ option {
 #counts small{color:var(--body)}
 #counts dl{display:grid;grid-template-columns:1fr auto;row-gap:10px;margin:18px 0 0}
 #counts dd{font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
+.phone .dock{grid-template-columns:repeat(4,minmax(0,1fr));left:8px;right:8px}
+.phone .dock button{font-size:8px}
+#today h3{font-size:23px;margin:0 0 10px}
+#today h4{font-size:15px;margin:16px 0 9px}
+#today .deadline{background:linear-gradient(115deg,#2037a6,#0759bf)}
+.shortcuts{display:grid;background:#1c1c20;border-radius:16px;padding:0 12px}
+.shortcuts>*{color:#fff;font-size:12px;text-align:left;font-weight:500;padding:10px 0}
+.shortcuts>*+*{border-top:1px solid #ffffff19}
+.shortcuts>*:before{content:'↻';display:inline-block;color:#70afff;width:25px;font-size:16px}
+.shortcuts>a:before{content:'▱'}
+.shortcuts>a:last-child:before{content:'◎'}
