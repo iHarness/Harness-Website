@@ -24,7 +24,7 @@ const copy = {
  hide:"This menu lets you hide an app without deleting its IPA file.",sync:"To sync in Harness, enable the VPN and pull down on the list.",
  steps:[
  ["Open Harness on your PC","Download the installer for Windows x64 or a DEB-based Linux x64 system. Connect your unlocked iPhone via USB and tap Trust."],
- ["Set up your iPhone","Sign in with your Apple Account and install Harness on your iPhone. Open the app on your phone and follow the pairing instructions."],
+ ["Set up your iPhone","Sign in with your Apple Account and install Harness on your iPhone. Open Harness on your own iPhone. Match both codes, approve on the computer and finish signing in on the phone."],
  ["Choose an IPA","Enable your configured VPN on your iPhone. Tap Add IPA, choose a file from a trusted source and confirm installation."]],
  questions:[
  ["Do I need my computer on the go?","After setup, you can try refreshing directly on your phone. You’ll need an internet connection and a VPN for Harness. If your iPhone refuses to connect on LTE, try Wi-Fi. Recovery may require a computer if Harness stops opening or the pairing expires."],
@@ -43,7 +43,7 @@ const copy = {
  hide:"В этом меню можно убрать приложение из списка и сохранить его IPA.",sync:"Для сверки в Harness включи VPN и потяни список вниз на iPhone.",
  steps:[
  ["Открой Harness на ПК","Скачай установщик для Windows x64 или Linux x64 с поддержкой DEB. Подключи разблокированный iPhone кабелем и подтверди доверие."],
- ["Настрой iPhone","Войди в аккаунт Apple и установи Harness на iPhone. Открой приложение на телефоне и выполни первое сопряжение по подсказкам."],
+ ["Настрой iPhone","Войди в аккаунт Apple и установи Harness на iPhone. Открой Harness на своём iPhone. Сверь код на обоих экранах, подтверди на ПК и заверши вход на телефоне."],
  ["Выбери IPA","Включи настроенный VPN на iPhone. Нажми «Добавить IPA», выбери файл из надёжного источника и подтверди установку."]],
  questions:[
  ["Нужен ли компьютер в дороге?","После настройки можно попробовать продлить подпись с телефона. Нужны интернет и VPN для Harness. Если iPhone отклоняет соединение через LTE, попробуй Wi-Fi. Если Harness перестал открываться или сопряжение потеряно, для восстановления может потребоваться ПК."],
@@ -252,6 +252,11 @@ const releaseCopy={
 };
 let counts;
 function renderCounts(){
+ one("#change472").textContent={
+  uk:"Під час першого запуску Harness переносить сполучення і ключ підпису разом. Достатньо звірити код та підтвердити на ПК.",
+  ru:"При первом запуске Harness переносит подключение и ключ подписи вместе. Достаточно сверить код и подтвердить на ПК.",
+  en:"Harness transfers pairing and the signing key together at first launch. Compare the codes and approve on your computer."
+ }[lang];
  one("#change471").textContent={
   uk:"Harness розпізнає перенесений з ПК підпис. Якщо iPhone більше не довіряє комп’ютеру, підключи кабель і підтвердь довіру ще раз.",
   ru:"Harness распознаёт перенесённую с ПК подпись. Если iPhone больше не доверяет компьютеру, подключи кабель и подтверди доверие ещё раз.",
