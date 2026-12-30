@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Harness для iPhone. Встановлюй IPA, стеж за підписами та поновлюй їх із телефона. Початкове налаштування на Windows або Linux.">
 <title>Harness — інсталятор для iPhone</title>
-<link rel="icon" href="art/Harness.png"><link rel="stylesheet" href="style.css?v=7">
+<link rel="icon" href="art/Harness.png"><link rel="stylesheet" href="style.css?v=8">
 <script>
 try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"} catch {}
 </script>
@@ -57,6 +57,21 @@ try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"}
 <article><strong>02</strong><h3>Налаштуй iPhone</h3>Увійди в обліковий запис Apple й натисни «Встановити Harness на iPhone». Відкрий Harness на телефоні та пройди перше сполучення за підказками.</article>
 <article><strong>03</strong><h3>Вибери IPA</h3>Увімкни налаштований VPN на iPhone. Натисни «Додати IPA», вибери файл із надійного джерела й підтвердь встановлення.</article>
 </div></section>
+<section id="updates">
+ <div class="release-log">
+  <h2 id="whats-new">Що нового</h2>
+  <a href="https://github.com/iHarness/Harness-Website/releases/tag/v4.6.0"><strong>4.6.0 <span>iPhone ↗</span></strong><p id="change46"></p></a>
+  <a href="https://github.com/iHarness/Harness-Website/releases/tag/v4.5.0"><strong>4.5.0 <span>iPhone ↗</span></strong><p id="change45"></p></a>
+  <a href="https://github.com/iHarness/Harness-Website/releases/tag/v4.4.1"><strong>4.4.1 <span>iPhone · Windows · Linux ↗</span></strong><p id="change44"></p></a>
+ </div>
+ <div id="services">
+  <h3 id="service-title">Стан сервісів</h3>
+  <div aria-live="polite">
+   <div><span></span><b></b></div><div><span></span><b></b></div><div><span></span><b></b></div>
+  </div>
+  <button id="recheck" type="button">Перевірити ще раз</button>
+ </div>
+</section>
 <section id="faq"><h2 data-t="help">Часті питання</h2>
 <details open><summary>Чи потрібен комп’ютер у дорозі?</summary><p>Після налаштування можна спробувати поновити підпис із телефона. Потрібні інтернет і VPN для Harness. Якщо iPhone відхиляє з’єднання через LTE, спробуй Wi-Fi. Якщо Harness більше не запускається або сполучення втрачено, для відновлення може знадобитися ПК.</p></details>
 <details><summary>Яка версія iOS потрібна?</summary><p>Збірку розраховано на iOS 17.4 і новіші версії. Встановлення та поновлення залишаються експериментальними. Файл IPA потрібно підписати. Відкриття файлу в Safari саме по собі не встановлює програму.</p></details>
@@ -67,4 +82,4 @@ try {document.documentElement.dataset.mode = localStorage.harnessMode || "dark"}
 </section>
 </main></div>
 <footer><a class="brand" href="https://github.com/smokedevv"><img src="art/Harness.png" alt="">@smokedevv ↗</a><a data-t="licenses" href="notices.txt">Ліцензії</a><a data-t="support" href="support.html">♡ Підтримати Harness</a><a data-t="report" href="report.html">Повідомити про помилку ↗</a></footer>
-<script src="site.js?v=9"></script></body></html>
+<script src="site.js?v=10"></script></body></html>

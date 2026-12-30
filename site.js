@@ -238,3 +238,40 @@ navbar.addEventListener("pointermove", event => {
  navbar.style.setProperty("--spot", (event.clientX - bounds.left) + "px");
 });
 navbar.addEventListener("pointerleave", () => navbar.style.removeProperty("--spot"));
+
+// Service probes use public read-only endpoints. No report is submitted.
+const statusCopy={
+ uk:["Що нового","Пошук у каталозі, обране та попередні версії програм.","Поновлення за строком підпису, великий віджет і команда для Siri.","Продовження завантаження IPA, діагностика й кнопка підтримки.","Стан сервісів","Каталог","Звернення","Релізи","Перевіряємо","Доступно","Без відповіді","Перевірити ще раз"],
+ ru:["Что нового","Поиск в каталоге, избранное и предыдущие версии приложений.","Обновление по сроку подписи, большой виджет и команда для Siri.","Продолжение загрузки IPA, диагностика и кнопка поддержки.","Статус сервисов","Каталог","Обращения","Релизы","Проверяем","Доступно","Нет ответа","Проверить ещё раз"],
+ en:["What’s new","Search the catalog, save favorites and choose older releases.","Expiry-based refresh, a large widget and a Siri shortcut.","Resumable IPA downloads, diagnostics and a support button.","Service status","Catalog","Reports","Releases","Checking","Available","No response","Check again"]
+};
+const probes=[8,8,8];
+function renderStatus(){
+ const t=statusCopy[lang];
+ ["whats-new","change46","change45","change44","service-title"].forEach((id,i)=>one("#"+id).textContent=t[i]);
+ every("#services b").forEach((el,i)=>{
+  el.previousElementSibling.textContent=t[i+5];
+  el.textContent=t[probes[i]];
+  el.dataset.ok=["pending","yes","no"][probes[i]-8];
+ });
+ one("#recheck").textContent=t[11];
+}
+async function checkServices(){
+ const base="https://iharness-reports.iharness.workers.dev";
+ const urls=[base+"/catalog",base+"/health",base+"/releases"];
+ one("#recheck").disabled=true;
+ probes.fill(8);
+ renderStatus();
+ await Promise.all(urls.map(async(url,i)=>{
+  try{
+   const response=await fetch(url,{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(9000)});
+   const ok=response.ok && (i===0 ? Array.isArray((await response.json()).items) : (await response.text())==="ok");
+   probes[i]=ok?9:10;
+  }catch{probes[i]=10}
+  renderStatus();
+ }));
+ one("#recheck").disabled=false;
+}
+one("#lang").addEventListener("change",renderStatus);
+one("#recheck").onclick=checkServices;
+checkServices();

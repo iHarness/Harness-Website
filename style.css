@@ -383,3 +383,19 @@ option {
 @media (prefers-reduced-motion: reduce) {
   .landing .button:hover { transform: none }
 }
+
+#updates{padding-top:88px;display:grid;grid-template-columns:1.35fr 1fr;align-items:start;gap:clamp(24px,6vw,88px)}
+.release-log a{display:block;padding:20px 0;border-bottom:1px solid var(--line)}
+.release-log strong{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:1.25rem}
+.release-log span{font-size:.88rem;color:var(--accent);font-weight:500}
+.release-log p{margin:6px 0 0;font-size:1rem;color:var(--body)}
+#services{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px);backdrop-filter:blur(24px)}
+#services h3{margin:0 0 16px}
+#services div div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+#services b{font-size:.84rem;font-weight:500;color:var(--body);text-align:right}
+#services b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:currentColor}
+#services [data-ok=yes]:before{background:#22c58a;box-shadow:0 0 0 4px #22c58a18}
+#services [data-ok=no]:before{background:#f5a23a}
+#services button{color:var(--accent);padding:16px 0 0}
+#services button:disabled{opacity:.55}
+@media(max-width:840px){#updates{grid-template-columns:1fr}}
