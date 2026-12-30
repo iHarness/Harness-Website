@@ -61,6 +61,7 @@ async function catalog(env){
  if(!validate(items))throw Error('Invalid catalog')
  return {revision:row.revision,items}
 }
+// Preserve Origin on form posts without sending the OAuth callback query in Referer.
 async function panel(env,extra={}){
  const {revision,items}=await catalog(env)
  const {results}=await env.DB.prepare('SELECT r.*,s.status FROM reports r LEFT JOIN report_status s ON r.id=s.id WHERE created >= ? ORDER BY created DESC LIMIT 100').bind(Date.now()-90*86400000).all()
@@ -72,10 +73,10 @@ async function panel(env,extra={}){
  <details><summary>Каталог · ${items.length} · редакція ${revision}</summary>
  <p>Додай або зміни запис у JSON. Першою постав найновішу версію. Використовуй пряме посилання GitHub Releases з указаного репозиторію, розмір у байтах і SHA-256. Збережені зміни одразу стануть публічними.</p>
  <form method="post" action="/team/catalog"><input type="hidden" name="revision" value="${revision}"><textarea spellcheck="false" aria-label="Каталог" rows="22" name="items">${escape(JSON.stringify(items,null,2))}</textarea><button>Опублікувати каталог</button></form></details>
- <h2>Останні 100 звернень</h2>${rows||'Звернень ще немає.'}</html>`,200,{'Content-Type':'text/html; charset=utf-8',...extra})
+ <h2>Останні 100 звернень</h2>${rows||'Звернень ще немає.'}</html>`,200,{'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'strict-origin',...extra})
 }
 async function change(req,env,api,u){
- if(req.headers.get('Origin')!==u.origin||!req.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded'))return reply('Forbidden',403)
+ if(req.headers.get('Origin')!==u.origin||!req.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded'))return reply('Зміни не збережено. Відкрий панель команди заново та повтори спробу.',403,{'Content-Type':'text/plain; charset=utf-8'})
  if(!await active(await session(req,env),api))return reply('Увійди повторно через /team',403)
  const length=Number(req.headers.get('Content-Length'))
  if(!length||length>1800000)return reply('Invalid size',413)

@@ -21,6 +21,7 @@ assert.equal((await handle(callback,env,fake('pending'))).status,403)
 assert.equal((await handle(callback,env,async()=>new Response('',{status:404}))).status,403)
 const view=await handle(callback,env,fake('active'))
 assert.equal(view.status,200)
+assert.equal(view.headers.get('Referrer-Policy'),'strict-origin')
 assert.match(await view.text(),/&lt;script&gt;/)
 const team=view.headers.getSetCookie().find(s=>s.startsWith('__Host-team=')).split(';')[0]
 const edit=(path,args,auth=team,o=origin)=>{
@@ -31,7 +32,7 @@ const status={id:db.prepare('SELECT id FROM reports').get().id,status:'fixed'}
 const item={id:'sample',repo:'iHarness/Harness-App',name:'Test',author:'Test',summary:'Test',category:'Utilities',screenshots:[],versions:[{url:'https://github.com/iHarness/Harness-App/releases/download/test/Test.ipa',minimum:'17.4',notes:'Release',size:5,version:'1',sha256:'a'.repeat(64)}]}
 const catalog={revision:'0',items:JSON.stringify([item])}
 for(const [path,args] of [['catalog',catalog],['status',status]]){
- for(const [auth,state,o] of [['','active',origin],[team,'pending',origin],[team+'x','active',origin],[team,'active','https://example.net']]){
+ for(const [auth,state,o] of [['','active',origin],[team,'pending',origin],[team+'x','active',origin],[team,'active','https://example.net'],[team,'active','null'],[team,'active','']]){
   assert.equal((await handle(edit(path,args,auth,o),env,fake(state))).status,403)
  }
  assert.equal((await handle(edit(path,args),env,fake('active'))).status,303)
