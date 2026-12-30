@@ -252,6 +252,11 @@ const releaseCopy={
 };
 let counts;
 function renderCounts(){
+ one("#change471").textContent={
+  uk:"Harness розпізнає перенесений з ПК підпис. Якщо iPhone більше не довіряє комп’ютеру, підключи кабель і підтвердь довіру ще раз.",
+  ru:"Harness распознаёт перенесённую с ПК подпись. Если iPhone больше не доверяет компьютеру, подключи кабель и подтверди доверие ещё раз.",
+  en:"Harness recognizes signing keys transferred from your computer. If your iPhone no longer trusts it, reconnect over USB and confirm trust again."
+ }[lang];
  one("#change47").textContent=releaseCopy[lang][0];
  if(!counts)return;
  one("#counts h3").textContent=releaseCopy[lang][1];
