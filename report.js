@@ -30,6 +30,11 @@ function render(){
 try{document.documentElement.dataset.mode=localStorage.harnessMode||'dark';if(Object.hasOwn(labels,localStorage.harnessLang))lang.value=localStorage.harnessLang}catch{}
 // Only prefill non-sensitive metadata. The person writing the report submits it.
 const preset = new URLSearchParams(location.hash.slice(1))
+const diagnostic = preset.get('diagnostic') || ''
+if (/^iOS [0-9]{1,3}[.][0-9]{1,3}[.][0-9]{1,3} · Harness #[0-9]{1,8}( · E[0-9]{1,6})?$/.test(diagnostic)) {
+ form.elements.details.value=diagnostic+'\n\n'
+ history.replaceState(null,'',location.pathname)
+}
 const platform = preset.get('platform')
 const version = preset.get('version') || ''
 const language = preset.get('lang')

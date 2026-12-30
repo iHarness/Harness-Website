@@ -1,0 +1,11 @@
+{
+  "id": "backup-51",
+  "firstBuild": 51,
+  "lastBuild": 51,
+  "until": 1801440000,
+  "text": {
+    "uk": "Тепер можна зберегти бібліотеку й вибрані IPA. Відкрий «Налаштування» → «Копії та сховище».",
+    "ru": "Теперь можно сохранить библиотеку и выбранные IPA. Открой «Настройки» → «Копии и хранилище».",
+    "en": "Save your library and selected IPAs in Settings → Backups and storage."
+  }
+}
