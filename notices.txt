@@ -1,4 +1,7 @@
 Harness · https://github.com/iHarness/Harness-Website
+Device frames (iPhone 15 Pro Black Titanium and MacBook Pro 14) · Alqemist-labs/mockup-studio · https://github.com/Alqemist-labs/mockup-studio · MIT license below.
+Spotify icon in guide · Simple Icons · https://simpleicons.org/ · Spotify is a trademark of Spotify AB.
+
 Desktop based on iloader · https://github.com/nab138/iloader
 MIT License
 
