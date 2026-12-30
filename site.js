@@ -245,8 +245,32 @@ const statusCopy={
  ru:["Что нового","Поиск в каталоге, избранное и предыдущие версии приложений.","Обновление по сроку подписи, большой виджет и команда для Siri.","Продолжение загрузки IPA, диагностика и кнопка поддержки.","Статус сервисов","Каталог","Обращения","Релизы","Проверяем","Доступно","Нет ответа","Проверить ещё раз"],
  en:["What’s new","Search the catalog, save favorites and choose older releases.","Expiry-based refresh, a large widget and a Siri shortcut.","Resumable IPA downloads, diagnostics and a support button.","Service status","Catalog","Reports","Releases","Checking","Available","No response","Check again"]
 };
+const releaseCopy={
+ uk:["Резервні копії, захист акаунта, теми та вибір кольору.","Завантаження інсталяторів"],
+ ru:["Резервные копии, защита аккаунта, темы и выбор цвета.","Загрузки установщиков"],
+ en:["Backups, account protection, themes and accent colors.","Installer downloads"]
+};
+let counts;
+function renderCounts(){
+ one("#change47").textContent=releaseCopy[lang][0];
+ if(!counts)return;
+ one("#counts h3").textContent=releaseCopy[lang][1];
+ one("#counts small").textContent="GitHub Releases · "+new Date(counts.date+"T12:00:00Z").toLocaleDateString(lang,{timeZone:"UTC",dateStyle:"medium"});
+ one("#counts dl").replaceChildren();
+ for(const [name,n] of [["iPhone",counts.iphone],["Windows",counts.windows],["Linux",counts.linux]]){
+  const dt=document.createElement("dt"), dd=document.createElement("dd");
+  dt.textContent=name;
+  dd.textContent=n.toLocaleString(lang);
+  one("#counts dl").append(dt,dd);
+ }
+ one("#counts").hidden=false;
+}
+fetch("downloads.json",{credentials:"omit"}).then(r=>r.json()).then(data=>{
+ if([data.iphone,data.windows,data.linux].every(Number.isSafeInteger)){counts=data;renderCounts()}
+}).catch(()=>{});
 const probes=[8,8,8];
 function renderStatus(){
+ renderCounts();
  const t=statusCopy[lang];
  ["whats-new","change46","change45","change44","service-title"].forEach((id,i)=>one("#"+id).textContent=t[i]);
  every("#services b").forEach((el,i)=>{

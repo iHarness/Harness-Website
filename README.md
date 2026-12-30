@@ -47,3 +47,9 @@ node reports/test.mjs
 ---
 
 **Harness** від [@smokedevv](https://github.com/smokedevv). Версія для ПК використовує [iloader](https://github.com/nab138/iloader). [Ліцензії](notices.txt). Незалежний проєкт, не пов’язаний з Apple чи командою iloader.
+
+## Керування випуском
+
+- Відредагуй notice.json у GitHub, щоб показати текстове оголошення на iPhone. Вкажи унікальний id, межі збірок firstBuild і lastBuild включно, час завершення until в секундах Unix та текст uk, ru, en до 360 символів. Зміна id повторно показує закрите оголошення. Для вимкнення опублікуй null.
+- beta.json містить підписаний опис тестового випуску або null без переносу рядка, коли тестового випуску немає. [Порядок публікації](https://github.com/iHarness/Harness-App/blob/main/docs/release.md).
+- Після релізу онови downloads.json через `python3 scripts/count-downloads.py`. Використовуються лише агреговані лічильники завантажень інсталяторів стабільних випусків GitHub, включно з повторними запитами. Дата зрізу показана на сайті.

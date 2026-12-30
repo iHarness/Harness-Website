@@ -399,3 +399,8 @@ option {
 #services button{color:var(--accent);padding:16px 0 0}
 #services button:disabled{opacity:.55}
 @media(max-width:840px){#updates{grid-template-columns:1fr}}
+#counts{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+#counts h3{margin-bottom:0}
+#counts small{color:var(--body)}
+#counts dl{display:grid;grid-template-columns:1fr auto;row-gap:10px;margin:18px 0 0}
+#counts dd{font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
