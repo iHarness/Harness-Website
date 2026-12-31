@@ -252,6 +252,11 @@ const releaseCopy={
 };
 let counts;
 function renderCounts(){
+ one("#change530").textContent={
+  uk:"Автопілот враховує заряд і мережу. Після перезапуску історія показує, чи поновився підпис Harness та чи встановилася нова версія.",
+  ru:"Автопилот учитывает заряд и сеть. После перезапуска в истории видно, продлён ли срок подписи Harness и установлена ли новая версия.",
+  en:"Autopilot takes battery and network availability into account. After relaunch, history shows whether Harness renewed its signature or installed a new version."
+ }[lang];
  one("#change520").textContent={
   uk:"Завантажуй до трьох IPA одночасно за посиланнями. Перевір назву, версію й вимоги до iOS перед встановленням. Для Safari є дія в «Командах».",
   ru:"Скачивай до трёх IPA одновременно по ссылкам. Проверь название, версию и требования к iOS перед установкой. Для Safari есть действие в «Командах».",
