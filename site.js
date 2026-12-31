@@ -252,6 +252,11 @@ const releaseCopy={
 };
 let counts;
 function renderCounts(){
+ one("#change520").textContent={
+  uk:"Завантажуй до трьох IPA одночасно за посиланнями. Перевір назву, версію й вимоги до iOS перед встановленням. Для Safari є дія в «Командах».",
+  ru:"Скачивай до трёх IPA одновременно по ссылкам. Проверь название, версию и требования к iOS перед установкой. Для Safari есть действие в «Командах».",
+  en:"Download up to three IPA links at once. Review the app name, version and iOS requirements before installing. Share links from Safari with Shortcuts."
+ }[lang];
  one("#change511").textContent={
   uk:"Картка оновлення тепер розташована під заголовком вкладки. Якщо місця мало, кнопки стають одна під одною.",
   ru:"Карточка обновления теперь под заголовком вкладки. Если места мало, кнопки располагаются друг под другом.",
