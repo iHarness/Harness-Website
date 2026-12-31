@@ -252,6 +252,11 @@ const releaseCopy={
 };
 let counts;
 function renderCounts(){
+ one("#change501").textContent={
+  uk:"Коли вийде нова версія, під час запуску з’явиться плашка «Оновити». Виправлено відступи на екрані «Сьогодні» та рамку кроків на ПК.",
+  ru:"При выходе новой версии во время запуска появится кнопка «Обновить». Исправили отступы на экране «Сегодня» и рамку шагов на ПК.",
+  en:"A banner at launch lets you update Harness or choose Later. Fixed spacing on Today and the extra border around desktop setup steps."
+ }[lang];
  one("#change500").textContent={
   uk:"На iPhone відкрий «Сьогодні» для швидких дій або шукай програму у своїй бібліотеці. На ПК пройди три кроки налаштування та перетягни IPA у вікно Harness.",
   ru:"Открой «Сегодня» для быстрых действий или найди приложение в библиотеке. На ПК пройди три шага настройки и перетащи IPA в окно Harness.",
