@@ -1,11 +1,11 @@
 {
-  "id": "backup-51",
-  "firstBuild": 51,
-  "lastBuild": 51,
-  "until": 1801440000,
+  "id": "stable-531-login",
+  "firstBuild": 1,
+  "lastBuild": 60,
+  "until": 1806537600,
   "text": {
-    "uk": "Тепер можна зберегти бібліотеку й вибрані IPA. Відкрий «Налаштування» → «Копії та сховище».",
-    "ru": "Теперь можно сохранить библиотеку и выбранные IPA. Открой «Настройки» → «Копии и хранилище».",
-    "en": "Save your library and selected IPAs in Settings → Backups and storage."
+    "uk": "Harness 5.3.1 виправляє помилку входу Apple −20970 (код 30). У «Нові версії Harness» вимкни «Тестові версії» й перевір оновлення. Якщо код 30 заважає оновитися, онови Harness на ПК і встанови його на iPhone з тим самим Apple ID. Не видаляй застосунок.",
+    "ru": "Harness 5.3.1 исправляет ошибку входа Apple −20970 (код 30). В «Новые версии Harness» отключи «Тестовые версии» и проверь обновления. Если код 30 мешает обновиться, обнови Harness на ПК и установи его на iPhone с тем же Apple ID. Не удаляй приложение.",
+    "en": "Harness 5.3.1 fixes Apple sign-in error −20970 (code 30). In New Harness versions, turn off Beta channel and check for updates. If code 30 blocks the update, update Harness on your computer and install it on your iPhone using the same Apple ID. Keep the existing app installed."
   }
 }

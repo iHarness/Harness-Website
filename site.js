@@ -271,6 +271,11 @@ const releaseCopy={
 };
 let counts;
 function renderCounts(){
+ one("#change531").textContent={
+  uk:"Виправлення входу в Apple для коду −20970 (Harness 30). Якщо iPhone не може підписати оновлення, онови Harness на ПК і встанови його поверх наявної версії з тим самим Apple ID.",
+  ru:"Исправление входа в Apple для кода −20970 (Harness 30). Если iPhone не может подписать обновление, обнови Harness на ПК и установи его поверх текущей версии с тем же Apple ID.",
+  en:"Apple sign-in fix for −20970 (Harness 30). If your iPhone cannot sign the update, update Harness on your computer and install over the existing app with the same Apple ID."
+ }[lang];
  one("#change530").textContent={
   uk:"Автопілот враховує заряд і мережу. Після перезапуску історія показує, чи поновився підпис Harness та чи встановилася нова версія.",
   ru:"Автопилот учитывает заряд и сеть. После перезапуска в истории видно, продлён ли срок подписи Harness и установлена ли новая версия.",
