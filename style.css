@@ -385,7 +385,14 @@ option {
 }
 
 #updates{padding-top:88px;display:grid;grid-template-columns:1.35fr 1fr;align-items:start;gap:clamp(24px,6vw,88px)}
-.release-log a{display:block;padding:20px 0;border-bottom:1px solid var(--line)}
+.release-archive{padding:14px 0 0;border:0}
+.release-archive p{padding:0}
+.release-archive summary{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--accent);font-size:.97rem;list-style:none}
+.release-archive summary::-webkit-details-marker{display:none}
+.release-archive summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.release-archive[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.release-archive summary:hover{border-color:var(--accent)}
+.release-log a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
 .release-log strong{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:1.25rem}
 .release-log span{font-size:.88rem;color:var(--accent);font-weight:500}
 .release-log p{margin:6px 0 0;font-size:1rem;color:var(--body)}

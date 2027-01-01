@@ -5,7 +5,25 @@ const files = ["Harness","Glass","Midnight","Anime","Winter","Minimal","Dark","O
 const keys = every("[data-t]");
 const uk = Object.fromEntries(keys.map(node=>[node.dataset.t,node.textContent]));
 const steps = every("article");
-const faq = every("details");
+const faq = every("#faq details");
+// Keep the newest three releases visible as new entries are prepended.
+const older = every(".release-log > a").slice(3);
+const archive = document.createElement("details");
+const archiveToggle = document.createElement("summary");
+if(older.length){
+ archive.className="release-archive";
+ archive.append(archiveToggle,...older);
+ one(".release-log").append(archive);
+ archive.addEventListener("toggle",labelArchive);
+}
+function labelArchive(){
+ const labels={
+  uk:["Показати попередні","Згорнути"],
+  en:["Show older releases","Show less"],
+  ru:["Показать предыдущие","Свернуть"]
+ }[lang];
+ archiveToggle.textContent=archive.open ? labels[1] : labels[0]+" ("+older.length+")";
+}
 const copy = {
  uk: {...uk, title:document.title, light:"Світла тема", dark:"Темна тема", demo:"Демонстрація інтерфейсу",
  icons:["Основна","Скло","Північ","Аніме","Новорічна","Мінімалізм","Темна","OLED"],of:"із",
@@ -114,6 +132,7 @@ files.forEach((file,i)=>{
  one("#art").append(button);
 });
 function translate(){
+ labelArchive();
  const t=copy[lang];
  root.lang=one("#lang").value=lang;
  one("[data-t=support]").href="support.html#"+lang;
@@ -214,7 +233,7 @@ if ("IntersectionObserver" in window) {
      }
    }
  });
- every("#downloads, .icons, #start h2, .steps article, #faq h2, details").forEach(element => {
+ every("#downloads, .icons, #start h2, .steps article, #faq h2, #faq details").forEach(element => {
    if (element.matches("article")) {
      element.style.setProperty("--delay", (steps.indexOf(element) * 90) + "ms");
    }
